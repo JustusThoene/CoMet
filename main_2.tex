@@ -1,0 +1,116 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{hyperref}
+
+\title{Abgabe 1 für Computergestützte Methoden}
+\author{Gruppe 92, Justus Thöne (4344912)}
+\date{December 9 2025}
+
+\begin{document}
+
+\maketitle
+%Inhaltsverzeichnis
+\tableofcontents
+
+\newpage
+\section{Aufgabe 1: Datenhaltung und -aufbereitung}
+\subsection{Thema Datenverarbeitung}
+\subsubsection{}
+In meinem Datensatz geht es um den Verleih von Fahrrädern in der S 3 St & Bedford Ave.
+Aufgebaut ist der Datensatz in die Attribute: Station, date,
+precipitation, windspeed, min temperature, average temperature, max tempe-
+rature und count. Für uns sind dabei die Temperaturdaten, das Datum, sowie
+die Witterungsumstände von größerer Relevanz. Dabei wird ersichtlich, dass die
+Anzahl der Räder stark vom Wetter und der Temperatur abhängig ist. 
+\subsubsection{}
+Den erhaltenen Datensatz habe ich nach unserer Verleihstation gefiltert, formatiert und Namen an das spätere SQL-Schema angepasst. Dabei könnte man die Daten weiter filtern, indem man die Wochentage und Zugehörigkeiten entfernt, da diese im Datum bereits vorhanden sind. Dies habe ich dann im Datenbankschema so umgesetzt.
+\subsubsection{}
+Bei der Rechnung habe ich die Umrechnungsformel für Fahrenheit in Celsius
+angewandt: (Fahrenheit – 32)*5/9. Um die größte mittlere Temperatur zu er-
+halten, habe ich in Spalte N1 nach ”=MAX(K2:K366)“ abgefragt und dann im
+nächsten Schritt nach der Umformung ausgerechnet: SUMME =SUMME((K2)-
+32)*5/9. Das Ergebnis in Grad Celsius beträgt 28,33
+\subsection{Thema Datenhaltung}
+\subsubsection{Datenbankschema}
+Siehe unten
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline
+        Date & Station & precipitation & windspeed & min. temp. & average temp. & max. temp. & count \\
+    \hline
+    \end{tabular}
+    \caption{1. Normalform}
+    \label{tab:my_label}
+\end{table}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+ID & Date & StationID & count \\
+    \hline      
+    \end{tabular}
+\end{table}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|}
+    \hline
+StationID & Station  \\
+\hline
+    \end{tabular}
+\end{table}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+TemperaturID & Date & StationID & min. temp. & average temp. & max. temp. \\
+\hline
+    \end{tabular}
+\end{table}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|}
+    \hline
+MessungenID & Date & StationID & precipitation & windspeed  \\
+    \hline
+    \end{tabular}
+    \caption{2. Normalform}
+\end{table}
+\subsection{SQL-Dateneingabe}
+Unten sind die Sceenshots für den Code in SQL zu sehen. Nachdem ich das DDL-Schema in SQLite erstellt habe, habe ich unsere CSV-Datei angepasst, um unseren Datensatz problemlos zu importieren. Dabei habe ich "group" in "group id" geändert, da es in SQL sonst zu Problemen beim importieren gab. Anschließend habe ich die Angabe N/A aus der Spalte average temperature entfernt und sie ersetzt, damit bei der Berechnung der höchsten mittleren Temperatur nur Zahlenwerte berücksichtigt werden.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.66\linewidth]{Einfügen der Datei.png}
+    \caption{Einfügen der Daei}
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.66\linewidth]{create table.png}
+    \caption{Einfügen CREATE TABLE}
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.66\linewidth]{max_avg_temp_celsius.png}
+    \caption{Max. Avg. Temperature}
+    \label{fig:placeholder}
+\end{figure}
+\section{Aufgabe 2: Dokumentation und Textverarbeitung}
+\subsection{Korrektur des Datensatzes}
+Ich habe den gesamten Code in eine Latex Datei eingefügt, folgende Fehler sind aufgefallen:\\
+In Zeile 1 ist schon wie auf dem Aufgabenzettel Artikel durch article zu ersetzen, da article die korrekte Beschreibung der Klasse ist.\\In Zeile 4 sollte "\usepackage{inputenc}" eingefügt werden, um Umlaute darstellbar zu machen.\\In Zeile 10-13 wird festgelegt, dass das Inhaltsverzeichnis nach der Zusammenfassung angezeigt wird. Dies kann durch eine andere Anordnung der Commands geändert werden.\\In Zeile 28 fehlt ein Zeilenumbruch. Jede Tabellenzeile sollte mit einem Zeilenumbruch abgeschlossen werden, sonst kann eine falsche Formatierung stattfinden. \\In Zeile 48 sind die Dollarzeichen unangebracht, weil diese im Code eine andere Verwendung haben, als die Währung, die sie darstellen sollen. Zudem wird dann nicht gerechnet.
+\subsection{Git-Kommando}
+Zunächst habe ich das Repository auf meinem persönlichen Ordner wie in der Aufgabenstellung verlangt gespeichert. Danach konnte ich mit "cd einfach latex" in das lokale Repository wechseln. Mit dem Texteditor habe ich danach die Datei "main.tex" angepasst. Danach habe ich den Status überprüft und die geänderte Datei mit "git add main.tex" in die Staging-Area überführt. Dann habe ich den commit git commit m "Titel in main.tex angepasst" erstellt, welche die Änderung dokumentiert. Mit dem gefragten "git log n 3" wurden abschließend die letzten drei Änderungen angezeigt.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Git-Hub Kommando.png}
+    \caption{Git-Screenshot}
+    \label{fig:placeholder}
+\end{figure}
+
+Link zum Repository:\url{https://github.com/JustusThoene/CoMet.git}
+\end{document}
